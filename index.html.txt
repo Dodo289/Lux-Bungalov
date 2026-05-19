@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lux Bungalov | Orhangazi, Bursa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .gold { color: #C9A96E; }
+        .btn { display: inline-block; background: #C9A96E; color: #fff; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn:hover { background: #D4BA8A; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid #fff; margin-left: 10px; }
+        .btn-outline:hover { background: #fff; color: #0a0a0a; }
+        .hero { background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%), url('https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=1200') center/cover; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; position: relative; }
+        .hero-logo { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; position: absolute; top: 30px; left: 30px; }
+        .hero-badge { border: 1px solid #C9A96E; padding: 6px 20px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C9A96E; margin-bottom: 25px; }
+        .hero h1 { font-size: clamp(36px, 8vw, 72px); line-height: 1.1; margin-bottom: 15px; }
+        .hero p { font-size: 16px; opacity: 0.85; margin-bottom: 10px; letter-spacing: 2px; }
+        .hero-rating { margin: 25px 0 35px; font-size: 15px; }
+        .stars { color: #C9A96E; font-size: 18px; }
+        .hero-contact { position: absolute; bottom: 30px; display: flex; gap: 20px; font-size: 13px; opacity: 0.8; }
+        .hero-contact a { color: #fff; text-decoration: none; }
+        section { padding: 80px 20px; max-width: 900px; margin: 0 auto; }
+        .section-label { color: #C9A96E; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 15px; display: block; }
+        h2 { font-size: clamp(28px, 5vw, 42px); margin-bottom: 20px; }
+        .text-light { color: #aaa; font-size: 15px; line-height: 1.8; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-top: 40px; }
+        .feature { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 35px 25px; border-radius: 12px; text-align: center; transition: all 0.3s; }
+        .feature:hover { border-color: #C9A96E; background: rgba(201,169,110,0.08); }
+        .feature-icon { font-size: 36px; margin-bottom: 15px; }
+        .feature h3 { font-size: 18px; margin-bottom: 10px; font-family: 'Inter', sans-serif; font-weight: 600; }
+        .feature p { font-size: 13px; color: #888; line-height: 1.6; }
+        .pricing { background: #111; }
+        .price-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 40px 30px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; transition: all 0.3s; }
+        .price-card:hover { border-color: #C9A96E; }
+        .price-card.popular { border-color: #C9A96E; background: rgba(201,169,110,0.05); }
+        .popular-tag { background: #C9A96E; color: #0a0a0a; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
+        .price-card h3 { font-size: 22px; margin-bottom: 8px; }
+        .price-card .features-text { color: #888; font-size: 14px; }
+        .price { font-family: 'Playfair Display', serif; font-size: 36px; color: #C9A96E; font-weight: 700; }
+        .price span { font-size: 14px; color: #888; font-family: 'Inter', sans-serif; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 30px; }
+        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .contact { text-align: center; background: linear-gradient(180deg, #0a0a0a 0%, #111 100%); }
+        .contact-info { display: grid; gap: 25px; margin-top: 40px; }
+        .contact-item { display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 16px; }
+        .contact-item a { color: #fff; text-decoration: none; }
+        .contact-item a:hover { color: #C9A96E; }
+        .big-btn { font-size: 18px; padding: 18px 50px; margin-top: 30px; }
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #666; }
+        @media (max-width: 600px) {
+            .hero-logo { font-size: 24px; top: 20px; left: 20px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .price-card { flex-direction: column; text-align: center; }
+            .btn-outline { margin-left: 0; margin-top: 10px; }
+            .hero-contact { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-logo">Lux <span class="gold">Bungalov</span></div>
+        <div class="hero-badge">Bursa Orhangazi</div>
+        <h1>Doğanın Kalbinde<br><span class="gold">Lüks Konaklama</span></h1>
+        <p>Huzurlu bir kaçamak, unutulmaz bir deneyim</p>
+        <div class="hero-rating">
+            <span class="stars">★★★★★</span>
+            <span style="margin-left:10px;">4.7 / 5 — 150+ Mutlu Misafir</span>
+        </div>
+        <div>
+            <a href="tel:+905303568314" class="btn">📞 Hemen Ara</a>
+            <a href="#fiyatlar" class="btn btn-outline">Fiyatları Gör</a>
+        </div>
+        <div class="hero-contact">
+            <a href="tel:+905303568314">📱 0530 356 83 14</a>
+            <a href="https://instagram.com/luxbungalov" target="_blank">📷 @luxbungalov</a>
+        </div>
+    </div>
+
+    <section id="hakkimizda">
+        <span class="section-label">Hakkımızda</span>
+        <h2>Orhangazi'nin En Lüks<br>Bungalov Deneyimi</h2>
+        <p class="text-light">Lux Bungalov, Bursa Orhangazi'nin doğal güzellikleri içinde, muhafazakar ve aile dostu bir konaklama deneyimi sunar. Her bungalovumuzda özel ısıtmalı havuz, tam donanımlı mutfak ve özel bahçe bulunmaktadır.</p>
+        <p class="text-light" style="margin-top:15px;">6 kişiye kadar konaklama kapasitesiyle, arkadaş grupları ve aileler için mükemmel bir tatil destinasyonuyuz.</p>
+    </section>
+
+    <section id="ozellikler">
+        <span class="section-label">Olanaklarımız</span>
+        <h2>Her Detay Düşünüldü</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🏊</div>
+                <h3>Özel Isıtmalı Havuz</h3>
+                <p>Yaz-kış keyifle yüzün. Her bungalovda kendine ait özel havuz.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🍳</div>
+                <h3>Tam Donanımlı Mutfak</h3>
+                <p>Akıllı TV, Netflix, Wi-Fi, klima ve tam donanımlı mutfak.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌳</div>
+                <h3>Özel Bahçe & Barbekü</h3>
+                <p>Her bungalovun özel bahçesinde mangal ve barbekü keyfi.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>7/24 Güvenlik</h3>
+                <p>Kamera sistemleriyle 7/24 korunan tesisimiz.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛁</div>
+                <h3>Masajlı Jet Jakuzi</h3>
+                <p>Bungalovlarımızın içerisinde masajlı jet jakuziler.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌙</div>
+                <h3>Muhafazakar Konsept</h3>
+                <p>Tamamen muhafazakar ve özel alanlar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="fiyatlar">
+        <span class="section-label">Konaklama</span>
+        <h2>Bungalov Fiyatları</h2>
+        <div class="price-card popular">
+            <div>
+                <span class="popular-tag">En Popüler</span>
+                <h3>Standart Bungalov</h3>
+                <p class="features-text">4 Kişi • 2 Yatak • 1 Banyo • Özel Havuz</p>
+            </div>
+            <div class="price">₺3.500 <span>/ gece</span></div>
+        </div>
+        <div class="price-card">
+            <div>
+                <h3>Deluxe Bungalov</h3>
+                <p class="features-text">6 Kişi • 3 Yatak • 2 Banyo • Jakuzi</p>
+            </div>
+            <div class="price">₺5.500 <span>/ gece</span></div>
+        </div>
+        <div class="price-card">
+            <div>
+                <h3>Aile Bungalov</h3>
+                <p class="features-text">8 Kişi • 4 Yatak • 2 Banyo • Geniş Bahçe</p>
+            </div>
+            <div class="price">₺7.500 <span>/ gece</span></div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <span class="section-label">Galeri</span>
+        <h2>Tesisimizden Kareler</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400" alt="Bungalov">
+            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=400" alt="Havuz">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" alt="İç Mekan">
+            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=400" alt="Bahçe">
+        </div>
+    </section>
+
+    <section class="contact" id="iletisim">
+        <span class="section-label">Rezervasyon</span>
+        <h2>Hemen Yer Ayırtın</h2>
+        <p class="text-light">Doğanın kalbinde lüks bir kaçamak için hemen rezervasyonunuzu yapın. Size özel fırsatlar ve indirimlerden yararlanın.</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span>📍</span>
+                <span>Yeniköy, 3.BÖLGE KÜME EVLER NO: 113, Orhangazi/Bursa</span>
+            </div>
+            <div class="contact-item">
+                <span>📞</span>
+                <a href="tel:+905303568314">0530 356 83 14</a>
+            </div>
+            <div class="contact-item">
+                <span>📷</span>
+                <a href="https://instagram.com/luxbungalov" target="_blank">@luxbungalov</a>
+            </div>
+        </div>
+        <a href="tel:+905303568314" class="btn big-btn">📞 Şimdi Ara — Rezervasyon Yap</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Lux Bungalov. Tüm hakları saklıdır. | Bursa Orhangazi</p>
+    </footer>
+</body>
+</html>
